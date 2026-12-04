@@ -339,7 +339,7 @@
         }
 
         .order-container {
-            max-width: 900px;
+            max-width: 920px;
             margin: 0 auto;
             background: var(--bg-card);
             border: 1px solid rgba(56, 189, 248, 0.3);
@@ -393,6 +393,56 @@
             color: #94a3b8;
         }
 
+        .file-upload-box {
+            border: 1.5px dashed rgba(56, 189, 248, 0.5);
+            border-radius: 12px;
+            padding: 14px;
+            background: rgba(4, 18, 36, 0.65);
+            text-align: center;
+        }
+
+        .file-upload-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--light-blue);
+            border: 1px solid var(--primary-blue);
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .file-upload-label:hover {
+            background: rgba(56, 189, 248, 0.28);
+        }
+
+        #buktiTf {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            word-break: break-all;
+        }
+
+        #previewBuktiWrap {
+            display: none;
+            margin-top: 10px;
+        }
+
+        #previewBukti {
+            max-width: 100%;
+            max-height: 170px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+
         .qris-box {
             background: rgba(4, 18, 36, 0.7);
             border: 1px dashed var(--primary-blue);
@@ -438,7 +488,7 @@
             justify-content: center;
             background: linear-gradient(135deg, #5865F2, #38bdf8);
             color: #fff;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             padding: 14px;
             box-shadow: 0 6px 20px rgba(88, 101, 242, 0.35);
         }
@@ -591,7 +641,6 @@
             <p>Klik <b>"Pilih"</b> pada salah satu layanan Normal, Island, atau Paket di bawah sebelum mengisi detail order</p>
         </div>
 
-        <!-- TEMA WORLD (NORMAL) -->
         <div class="category-label"><i class="fa-solid fa-cube"></i> TEMA WORLD (NORMAL)</div>
         <div class="grid-cards">
             <div class="card" id="n-start">
@@ -640,7 +689,6 @@
             </div>
         </div>
 
-        <!-- TEMA WORLD (ISLAND) -->
         <div class="category-label"><i class="fa-solid fa-water"></i> TEMA WORLD (ISLAND)</div>
         <div class="grid-cards">
             <div class="card" id="i-start">
@@ -689,7 +737,6 @@
             </div>
         </div>
 
-        <!-- WORLD NORMAL PACKAGE (PAKET) -->
         <div class="category-label"><i class="fa-solid fa-box-open"></i> WORLD NORMAL PACKAGE (PAKET)</div>
         <div class="grid-cards">
             <div class="card" id="p-3">
@@ -710,7 +757,7 @@
     <section class="section" id="order-section">
         <div class="section-title">
             <h2>Form Pemesanan & Pembayaran QRIS</h2>
-            <p>Lengkapi detail world dan tema yang kamu inginkan, lalu kirim detail order ke channel Discord</p>
+            <p>Lengkapi detail world, upload file bukti TF, lalu kirim langsung ke channel Discord</p>
         </div>
 
         <div class="order-container">
@@ -760,13 +807,27 @@
 
                 <div class="form-group">
                     <label>3. Nama World / Nama GTPS & Detail Request</label>
-                    <textarea id="detailRequest" rows="3" class="form-control" placeholder="Tulis nama world, request interior, atau referensi konsep..."></textarea>
+                    <textarea id="detailRequest" rows="2" class="form-control" placeholder="Tulis nama world, request interior, atau referensi konsep..."></textarea>
                 </div>
 
                 <div class="form-group">
                     <label>4. Username / User ID Discord *</label>
                     <input type="text" id="namaPemesan" class="form-control" placeholder="Contoh: @username atau ID angka DC (misal: 123456789012345678)">
                     <div class="hint-text">Isi ID angka DC agar ter-tag otomatis di Discord, atau isi @username untuk ditandai.</div>
+                </div>
+
+                <div class="form-group">
+                    <label>5. Kirim File Bukti TF / Screenshot Bukti Bayar *</label>
+                    <div class="file-upload-box">
+                        <label for="buktiTf" class="file-upload-label">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Pilih File Bukti TF
+                        </label>
+                        <input type="file" id="buktiTf" accept="image/*" onchange="handleBuktiChange(event)">
+                        <div id="namaFileBukti" class="file-name">Belum ada file dipilih (PNG, JPG, WEBP • Maks. 8MB)</div>
+                        <div id="previewBuktiWrap">
+                            <img id="previewBukti" src="" alt="Preview Bukti Transfer">
+                        </div>
+                    </div>
                 </div>
 
                 <div class="note-box">
@@ -782,17 +843,17 @@
                 
                 <div class="qris-steps">
                     <b>Alur Order:</b><br>
-                    1. Scan QRIS di atas & screenshot bukti bayar<br>
-                    2. Klik <b>Kirim Detail Order ke Discord</b><br>
-                    3. Gunakan <b>Contact Admin</b> di WA untuk konfirmasi / kirim bukti bayar
+                    1. Scan QRIS di atas & screenshot bukti TF<br>
+                    2. Pilih file bukti TF lalu klik kirim ke Discord<br>
+                    3. Gunakan <b>Contact Admin</b> jika butuh bantuan langsung
                 </div>
 
                 <div class="action-buttons">
                     <button id="btnKirimDC" onclick="kirimOrderKeDiscord()" class="btn btn-send-dc">
-                        <i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Detail Order ke Discord
+                        <i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Order & Bukti TF ke Discord
                     </button>
 
-                    <a href="https://wa.me/628214074047?text=Halo%20Admin%20Muza%20Designer%2C%20saya%20ingin%20konfirmasi%20order%20%2F%20kirim%20bukti%20pembayaran%20QRIS." target="_blank" rel="noopener noreferrer" class="btn btn-wa-admin">
+                    <a href="https://wa.me/628214074047?text=Halo%20Admin%20Muza%20Designer%2C%20saya%20ingin%20konfirmasi%20order%20Design%20World%20GTPS." target="_blank" rel="noopener noreferrer" class="btn btn-wa-admin">
                         <i class="fa-brands fa-whatsapp" style="font-size: 1.15rem;"></i> Contact Admin
                     </a>
                 </div>
@@ -813,6 +874,7 @@
 
     <script>
         const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1578463566778859672/c_6ZGAKqhkOkSghflLuVw7tTd0lctt6vHA_feE99pAV4R-gzTb1DrQn-AviDsV-0CUDL";
+        const MAX_FILE_SIZE = 8 * 1024 * 1024;
 
         function selectService(serviceName, cardId) {
             const selectBox = document.getElementById('jenisDesign');
@@ -836,12 +898,40 @@
         function formatDiscordTag(inputVal) {
             const clean = inputVal.trim();
             if (!clean) return "-";
-            // Jika input berupa Discord User ID (17-20 digit angka), jadikan mention resmi <@ID>
             if (/^\d{17,20}$/.test(clean)) {
                 return `<@${clean}>`;
             }
-            // Jika sudah diawali @, pertahankan; jika belum, tambahkan @ agar terlihat sebagai tag
             return clean.startsWith("@") ? clean : `@${clean}`;
+        }
+
+        function handleBuktiChange(event) {
+            const file = event.target.files[0];
+            const labelEl = document.getElementById('namaFileBukti');
+            const previewWrap = document.getElementById('previewBuktiWrap');
+            const previewImg = document.getElementById('previewBukti');
+
+            if (!file) {
+                labelEl.textContent = "Belum ada file dipilih (PNG, JPG, WEBP • Maks. 8MB)";
+                previewWrap.style.display = "none";
+                previewImg.src = "";
+                return;
+            }
+
+            if (file.size > MAX_FILE_SIZE) {
+                alert("Ukuran file bukti TF maksimal 8MB!");
+                event.target.value = "";
+                labelEl.textContent = "Belum ada file dipilih (PNG, JPG, WEBP • Maks. 8MB)";
+                previewWrap.style.display = "none";
+                return;
+            }
+
+            labelEl.textContent = `File terpilih: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                previewWrap.style.display = "block";
+            };
+            reader.readAsDataURL(file);
         }
 
         async function kirimOrderKeDiscord() {
@@ -849,6 +939,7 @@
             const tema = document.getElementById('temaWorld').value.trim();
             const detail = document.getElementById('detailRequest').value.trim();
             const dcRaw = document.getElementById('namaPemesan').value.trim();
+            const fileBukti = document.getElementById('buktiTf').files[0];
             const statusEl = document.getElementById('statusOrder');
             const btnDC = document.getElementById('btnKirimDC');
 
@@ -870,12 +961,17 @@
                 return;
             }
 
+            if (!fileBukti) {
+                alert("Silakan pilih file bukti TF / screenshot bukti bayar terlebih dahulu!");
+                return;
+            }
+
             const dcTag = formatDiscordTag(dcRaw);
 
             btnDC.disabled = true;
-            btnDC.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim ke Discord...';
+            btnDC.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim Order & Bukti TF...';
             statusEl.style.color = "#bae6fd";
-            statusEl.textContent = "Sedang mengirim detail order ke channel Discord...";
+            statusEl.textContent = "Sedang mengirim detail order dan file bukti TF ke Discord...";
 
             const formatPesan =
                 `🛒 **ORDER BARU — MUZA DESIGNER**\n` +
@@ -884,47 +980,54 @@
                 `• **Tema World:** ${tema}\n` +
                 `• **Detail Request:** ${detail || "-"}`;
 
-            const payload = {
+            const embedData = {
                 username: "Muza Designer",
                 content: formatPesan,
                 allowed_mentions: {
                     parse: ["users"]
                 },
                 embeds: [{
-                    title: "📋 Detail Order Masuk",
+                    title: "📋 Detail Order & Bukti TF",
                     color: 3718648,
                     fields: [
                         { name: "👤 Buyer Discord", value: dcTag, inline: true },
                         { name: "🎨 Tema World", value: tema, inline: true },
                         { name: "📦 Pilihan World / Paket", value: jenis, inline: false },
-                        { name: "📝 Detail Request", value: detail || "-", inline: false }
+                        { name: "📝 Detail Request", value: detail || "-", inline: false },
+                        { name: "📎 File Bukti TF", value: fileBukti.name, inline: false }
                     ],
-                    footer: { text: "Muza Designer • Konfirmasi QRIS via Contact Admin" },
+                    image: {
+                        url: `attachment://${fileBukti.name}`
+                    },
+                    footer: { text: "Muza Designer • Bukti transfer terlampir" },
                     timestamp: new Date().toISOString()
                 }]
             };
 
+            const formData = new FormData();
+            formData.append("payload_json", JSON.stringify(embedData));
+            formData.append("files[0]", fileBukti, fileBukti.name);
+
             try {
                 const response = await fetch(DISCORD_WEBHOOK_URL, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
+                    body: formData
                 });
 
                 if (response.ok) {
                     statusEl.style.color = "#4ade80";
-                    statusEl.textContent = "✅ Detail order berhasil dikirim ke channel Discord!";
+                    statusEl.textContent = "✅ Detail order & file bukti TF berhasil dikirim ke channel Discord!";
                 } else {
                     throw new Error("Respon webhook tidak OK");
                 }
             } catch (err) {
                 statusEl.style.color = "#f87171";
-                statusEl.textContent = "❌ Gagal mengirim ke Discord. Silakan klik Contact Admin WA.";
+                statusEl.textContent = "❌ Gagal mengirim ke Discord. Coba cek ukuran/format file atau klik Contact Admin.";
             } finally {
                 btnDC.disabled = false;
-                btnDC.innerHTML = '<i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Detail Order ke Discord';
+                btnDC.innerHTML = '<i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Order & Bukti TF ke Discord';
             }
         }
     </script>
 </body>
-                    </html>
+    </html>
