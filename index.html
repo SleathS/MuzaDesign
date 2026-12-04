@@ -1,1 +1,807 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muza Designer | Jasa Design World GTPS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #07192f;
+            --bg-card: rgba(15, 42, 74, 0.75);
+            --primary-blue: #38bdf8;
+            --accent-blue: #0284c7;
+            --light-blue: #bae6fd;
+            --text-white: #f8fafc;
+            --text-gray: #cbd5e1;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #0c3b6e, #07192f 60%, #040e1a);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background gelembung air modern */
+        .bubbles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(56, 189, 248, 0.12);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+        .bubble:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-duration: 12s; }
+        .bubble:nth-child(2) { width: 20px; height: 20px; left: 25%; animation-duration: 9s; animation-delay: 2s; }
+        .bubble:nth-child(3) { width: 60px; height: 60px; left: 50%; animation-duration: 16s; animation-delay: 4s; }
+        .bubble:nth-child(4) { width: 30px; height: 30px; left: 75%; animation-duration: 11s; animation-delay: 1s; }
+        .bubble:nth-child(5) { width: 50px; height: 50px; left: 88%; animation-duration: 14s; animation-delay: 3s; }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(7, 25, 47, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            letter-spacing: 1px;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Hero Section & Animasi Maskot Bergerak */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8% 40px;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid var(--primary-blue);
+            color: var(--light-blue);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        /* Animasi Maskot Paus Mengambang */
+        .hero-mascot {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .mascot-glow {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        .hero-mascot img {
+            width: 310px;
+            max-width: 100%;
+            z-index: 1;
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.5));
+            animation: floatMascot 4.5s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-mascot img:hover {
+            transform: scale(1.06) rotate(2deg);
+        }
+
+        @keyframes floatMascot {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(-2deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Tombol Sosial & Salin Link */
+        .social-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-discord {
+            background: #5865F2;
+            color: #fff;
+        }
+
+        .btn-discord:hover {
+            background: #4752C4;
+            transform: translateY(-2px);
+        }
+
+        .btn-tiktok {
+            background: linear-gradient(135deg, #111827, #1f2937);
+            color: #fff;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .btn-tiktok:hover {
+            background: linear-gradient(135deg, #fe2c55, #25f4ee);
+            color: #07192f;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-blue);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-copy:hover {
+            background: rgba(56, 189, 248, 0.2);
+        }
+
+        /* Section Pricelist */
+        .section {
+            padding: 50px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .category-label {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 30px 0 18px;
+            padding-left: 12px;
+            border-left: 4px solid var(--primary-blue);
+            color: var(--light-blue);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 18px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.3);
+        }
+
+        .card.selected {
+            border: 2px solid #38bdf8;
+            background: rgba(14, 58, 104, 0.9);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--primary-blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 14px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card ul li i {
+            color: var(--primary-blue);
+        }
+
+        .btn-select {
+            width: 100%;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .card.selected .btn-select,
+        .btn-select:hover {
+            background: var(--primary-blue);
+            color: #041224;
+        }
+
+        /* Form Order & QRIS Payment */
+        .order-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 24px;
+            padding: 35px;
+            backdrop-filter: blur(12px);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 35px;
+        }
+
+        @media (max-width: 768px) {
+            .order-container {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2.1rem;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--light-blue);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(4, 18, 36, 0.8);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .qris-box {
+            background: rgba(4, 18, 36, 0.7);
+            border: 1px dashed var(--primary-blue);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qris-box img {
+            width: 100%;
+            max-width: 240px;
+            border-radius: 12px;
+            margin: 12px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .qris-box img:hover {
+            transform: scale(1.03);
+        }
+
+        .qris-steps {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        .btn-wa {
+            width: 100%;
+            justify-content: center;
+            background: #25D366;
+            color: #fff;
+            font-size: 1rem;
+            padding: 14px;
+            margin-top: 10px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-wa:hover {
+            background: #1ebe5d;
+            transform: translateY(-2px);
+        }
+
+        .note-box {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 14px;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(56, 189, 248, 0.15);
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .promo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--light-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 7px 16px;
+            border-radius: 50px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transition: all 0.25s ease;
+        }
+
+        .promo-link span {
+            color: var(--primary-blue);
+            text-decoration: underline;
+        }
+
+        .promo-link:hover {
+            background: rgba(56, 189, 248, 0.22);
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.25);
+        }
+
+        /* Toast Notifikasi Copy */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary-blue);
+            color: #041224;
+            text-align: center;
+            border-radius: 10px;
+            padding: 12px 20px;
+            position: fixed;
+            z-index: 999;
+            bottom: 30px;
+            right: 30px;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.3s, fadeout 0.3s 2.2s;
+        }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body>
+
+    <!-- Animasi Gelembung -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="brand">
+            <img src="logo.png" alt="Muza Designer Logo">
+            <span>MUZA DESIGNER</span>
+        </div>
+        <a href="#order-section" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">Order Sekarang</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="badge"><i class="fa-solid fa-crown"></i> OPEN JASA WORLD DESIGN GTPS</span>
+            <h1>YOUR IDEA, MY DESIGN.</h1>
+            <p>Wujudkan konsep World GTPS impianmu dengan desain detail, rapi, dan sesuai tema permintaanmu. Tersedia pilihan satuan maupun paket hemat!</p>
+            
+            <div class="social-box">
+                <a href="https://discord.gg/gehZjNkR6S" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+                    <i class="fa-brands fa-discord"></i> Join Discord Server
+                </a>
+                <a href="https://www.tiktok.com/@muzaayn_?_r=1&_t=ZS-9Bx1ugaxLgC" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok">
+                    <i class="fa-brands fa-tiktok"></i> TikTok Muza Designer
+                </a>
+                <button onclick="copyDiscord()" class="btn btn-copy">
+                    <i class="fa-regular fa-copy"></i> Salin Link DC
+                </button>
+            </div>
+        </div>
+
+        <div class="hero-mascot">
+            <div class="mascot-glow"></div>
+            <img src="logo.png" alt="Maskot Muza Designer">
+        </div>
+    </section>
+
+    <!-- Pricelist Section -->
+    <section class="section" id="pricelist">
+        <div class="section-title">
+            <h2>Daftar Harga Design World GTPS</h2>
+            <p>Klik tombol <b>"Pilih Design Ini"</b> pada salah satu layanan di bawah sebelum mengisi detail tema</p>
+        </div>
+
+        <!-- Kategori Satuan -->
+        <div class="category-label"><i class="fa-solid fa-cube"></i> WORLD DESIGN (SATUAN)</div>
+        <div class="grid-cards">
+            <div class="card" id="card-normal">
+                <div>
+                    <span class="card-tag">SATUAN</span>
+                    <h3>Normal World</h3>
+                    <div class="price">Start 25K IDR</div>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Khusus Server GTPS</li>
+                        <li><i class="fa-solid fa-check"></i> Bebas Request Tema</li>
+                        <li><i class="fa-solid fa-check"></i> Build Sesuai Ide Kamu</li>
+                    </ul>
+                </div>
+                <button class="btn btn-select" onclick="selectService('Normal World (Start 25K IDR)', 'card-normal')">Pilih Design Ini</button>
+            </div>
+
+            <div class="card" id="card-island">
+                <div>
+                    <span class="card-tag">SATUAN</span>
+                    <h3>Island World</h3>
+                    <div class="price">Start 50K IDR</div>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Khusus Server GTPS</li>
+                        <li><i class="fa-solid fa-check"></i> Custom Request & Tema</li>
+                        <li><i class="fa-solid fa-check"></i> Detail Pulau & Estetika Tinggi</li>
+                    </ul>
+                </div>
+                <button class="btn btn-select" onclick="selectService('Island World (Start 50K IDR)', 'card-island')">Pilih Design Ini</button>
+            </div>
+
+            <div class="card" id="card-custom">
+                <div>
+                    <span class="card-tag">CUSTOM</span>
+                    <h3>Custom World</h3>
+                    <div class="price">Harga Sesuai Design</div>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Bebas Konsep & Ukuran</li>
+                        <li><i class="fa-solid fa-check"></i> Custom Interior & Eksterior</li>
+                        <li><i class="fa-solid fa-check"></i> Harga menyesuaikan kerumitan</li>
+                    </ul>
+                </div>
+                <button class="btn btn-select" onclick="selectService('Custom World (Harga Sesuai Design)', 'card-custom')">Pilih Design Ini</button>
+            </div>
+        </div>
+
+        <!-- Kategori Paket -->
+        <div class="category-label"><i class="fa-solid fa-box-open"></i> WORLD NORMAL PACKAGE (PAKET HEMAT)</div>
+        <div class="grid-cards">
+            <div class="card" id="card-pkg3">
+                <div>
+                    <span class="card-tag">PAKET 3 WORLD</span>
+                    <h3>Paket 3 Normal World</h3>
+                    <div class="price">125K IDR</div>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Dapatkan 3 Normal World</li>
+                        <li><i class="fa-solid fa-check"></i> Request Nama World & Tema</li>
+                        <li><i class="fa-solid fa-check"></i> Request Interior & Custom Design</li>
+                    </ul>
+                </div>
+                <button class="btn btn-select" onclick="selectService('Paket 3 Normal World (125K IDR)', 'card-pkg3')">Pilih Paket Ini</button>
+            </div>
+
+            <div class="card" id="card-pkg5">
+                <div>
+                    <span class="card-tag">POPULER</span>
+                    <h3>Paket 5 Normal World</h3>
+                    <div class="price">175K IDR</div>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Dapatkan 5 Normal World</li>
+                        <li><i class="fa-solid fa-check"></i> Request Nama World & Tema</li>
+                        <li><i class="fa-solid fa-check"></i> Request Interior & Custom Design</li>
+                    </ul>
+                </div>
+                <button class="btn btn-select" onclick="selectService('Paket 5 Normal World (175K IDR)', 'card-pkg5')">Pilih Paket Ini</button>
+            </div>
+
+            <div class="card" id="card-pkg10">
+                <div>
+                    <span class="card-tag">BEST VALUE</span>
+                    <h3>Paket 10 Normal World</h3>
+                    <div class="price">280K IDR</div>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Dapatkan 10 Normal World</li>
+                        <li><i class="fa-solid fa-check"></i> Request Nama World & Tema</li>
+                        <li><i class="fa-solid fa-check"></i> Request Interior & Custom Design</li>
+                    </ul>
+                </div>
+                <button class="btn btn-select" onclick="selectService('Paket 10 Normal World (280K IDR)', 'card-pkg10')">Pilih Paket Ini</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order & QRIS Section -->
+    <section class="section" id="order-section">
+        <div class="section-title">
+            <h2>Form Pemesanan & Pembayaran QRIS</h2>
+            <p>Lengkapi detail world dan tema yang kamu inginkan, lakukan scan QRIS, lalu konfirmasi ke WhatsApp</p>
+        </div>
+
+        <div class="order-container">
+            <!-- Form Pilihan -->
+            <div>
+                <div class="form-group">
+                    <label>1. Pilih Jenis Design World / Paket *</label>
+                    <select id="jenisDesign" class="form-control">
+                        <option value="">-- Pilih Design World --</option>
+                        <option value="Normal World (Start 25K IDR)">Satuan: Normal World (Start 25K IDR)</option>
+                        <option value="Island World (Start 50K IDR)">Satuan: Island World (Start 50K IDR)</option>
+                        <option value="Custom World (Harga Sesuai Design)">Satuan: Custom World (Harga Sesuai Design)</option>
+                        <option value="Paket 3 Normal World (125K IDR)">Paket: 3 Normal World (125K IDR)</option>
+                        <option value="Paket 5 Normal World (175K IDR)">Paket: 5 Normal World (175K IDR)</option>
+                        <option value="Paket 10 Normal World (280K IDR)">Paket: 10 Normal World (280K IDR)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>2. Tema World yang Diinginkan *</label>
+                    <input type="text" id="temaWorld" class="form-control" placeholder="Contoh: Cyberpunk, Aesthetic Ocean, Winter, Medieval, dll.">
+                </div>
+
+                <div class="form-group">
+                    <label>3. Nama World / Nama GTPS & Detail Request</label>
+                    <textarea id="detailRequest" rows="3" class="form-control" placeholder="Tulis nama world, request interior, atau referensi konsep yang kamu inginkan..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>4. Username Discord / Nama Pemesan</label>
+                    <input type="text" id="namaPemesan" class="form-control" placeholder="Contoh: @username / Nama kamu">
+                </div>
+
+                <div class="note-box">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: #fbbf24;"></i> <b>Catatan:</b> Harga akhir dapat menyesuaikan tingkat kerumitan, ukuran, dan detail request world kamu.
+                </div>
+            </div>
+
+            <!-- Kolom QRIS Payment -->
+            <div class="qris-box">
+                <h3 style="color: var(--primary-blue);"><i class="fa-solid fa-qrcode"></i> QRIS PAYMENT</h3>
+                <p style="font-size: 0.8rem; color: var(--light-blue);">BY MUZ DESIGN</p>
+                
+                <img src="qris.jpg" alt="QRIS Payment Muz Design" onclick="window.open('qris.jpg', '_blank')" title="Klik untuk memperbesar QRIS">
+                
+                <div class="qris-steps">
+                    <b>Cara Pembayaran:</b><br>
+                    1. Scan QRIS di atas (klik gambar untuk memperbesar)<br>
+                    2. Lakukan pembayaran & <b>Screenshot bukti bayar</b><br>
+                    3. Klik tombol di bawah untuk kirim orderan + bukti ke WA
+                </div>
+
+                <button onclick="kirimWhatsApp()" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Kirim Orderan ke WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>&copy; 2026 <b>Muza Designer</b> (@Muza.S.par|Designer) — GTPS World Design Service.</div>
+        <a href="https://malvinxp-svg.github.io/SleathWorld/" target="_blank" rel="noopener noreferrer" class="promo-link">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Buat website mu lebih menarik dengan <span>Sleath.Website</span>
+        </a>
+    </footer>
+
+    <div id="toast">Link Discord berhasil disalin!</div>
+
+    <script>
+        // Fungsi memilih layanan dari kartu pricelist
+        function selectService(serviceName, cardId) {
+            const selectBox = document.getElementById('jenisDesign');
+            selectBox.value = serviceName;
+
+            // Highlight kartu yang dipilih
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('selected'));
+            document.getElementById(cardId).classList.add('selected');
+
+            // Scroll otomatis ke bagian form order
+            document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fungsi salin link Discord
+        function copyDiscord() {
+            const discordLink = "https://discord.gg/gehZjNkR6S";
+            navigator.clipboard.writeText(discordLink).then(() => {
+                const toast = document.getElementById("toast");
+                toast.className = "show";
+                setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2500);
+            });
+        }
+
+        // Fungsi kirim orderan otomatis ke WhatsApp
+        function kirimWhatsApp() {
+            const jenis = document.getElementById('jenisDesign').value;
+            const tema = document.getElementById('temaWorld').value.trim();
+            const detail = document.getElementById('detailRequest').value.trim();
+            const nama = document.getElementById('namaPemesan').value.trim();
+
+            if (!jenis) {
+                alert("Silakan pilih Jenis Design World atau Paket terlebih dahulu!");
+                document.getElementById('jenisDesign').focus();
+                return;
+            }
+
+            if (!tema) {
+                alert("Silakan isi Tema World yang kamu inginkan!");
+                document.getElementById('temaWorld').focus();
+                return;
+            }
+
+            const pesan = `Halo *Muza Designer*, saya mau order Design World GTPS:%0A%0A` +
+                          `• *Pilihan Design:* ${encodeURIComponent(jenis)}%0A` +
+                          `• *Tema World:* ${encodeURIComponent(tema)}%0A` +
+                          `• *Nama Pemesan/DC:* ${encodeURIComponent(nama || '-')}%0A` +
+                          `• *Detail Request:* ${encodeURIComponent(detail || '-')}%0A%0A` +
+                          `Saya sudah scan QRIS / siap melakukan pembayaran (lampirkan screenshot bukti pembayaran di chat ini). Terima kasih!`;
+
+            const nomorWA = "628214074047";
+            window.open(`https://wa.me/${nomorWA}?text=${pesan}`, '_blank');
+        }
+    </script>
+</body>
+</html>
