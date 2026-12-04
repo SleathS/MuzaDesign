@@ -441,20 +441,49 @@
             line-height: 1.5;
         }
 
-        .btn-wa {
+        .action-buttons {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-send-dc {
+            width: 100%;
+            justify-content: center;
+            background: linear-gradient(135deg, #5865F2, #38bdf8);
+            color: #fff;
+            font-size: 0.98rem;
+            padding: 14px;
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.35);
+        }
+
+        .btn-send-dc:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(88, 101, 242, 0.5);
+        }
+
+        .btn-wa-admin {
             width: 100%;
             justify-content: center;
             background: #25D366;
             color: #fff;
-            font-size: 1rem;
-            padding: 14px;
-            margin-top: 10px;
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            font-size: 0.95rem;
+            padding: 12px;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
         }
 
-        .btn-wa:hover {
+        .btn-wa-admin:hover {
             background: #1ebe5d;
             transform: translateY(-2px);
+        }
+
+        .status-msg {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-height: 20px;
         }
 
         .note-box {
@@ -680,7 +709,7 @@
     <section class="section" id="order-section">
         <div class="section-title">
             <h2>Form Pemesanan & Pembayaran QRIS</h2>
-            <p>Lengkapi detail world dan tema yang kamu inginkan, lakukan scan QRIS, lalu konfirmasi ke WhatsApp</p>
+            <p>Lengkapi detail world dan tema yang kamu inginkan, kirim detail order ke channel Discord, lalu hubungi admin di WA jika perlu</p>
         </div>
 
         <div class="order-container">
@@ -719,7 +748,7 @@
                 </div>
             </div>
 
-            <!-- Kolom QRIS Payment -->
+            <!-- Kolom QRIS Payment & Tombol Kirim ke Channel DC + Contact Admin WA -->
             <div class="qris-box">
                 <h3 style="color: var(--primary-blue);"><i class="fa-solid fa-qrcode"></i> QRIS PAYMENT</h3>
                 <p style="font-size: 0.8rem; color: var(--light-blue);">BY MUZ DESIGN</p>
@@ -727,15 +756,23 @@
                 <img src="qris.jpg" alt="QRIS Payment Muz Design" onclick="window.open('qris.jpg', '_blank')" title="Klik untuk memperbesar QRIS">
                 
                 <div class="qris-steps">
-                    <b>Cara Pembayaran:</b><br>
-                    1. Scan QRIS di atas (klik gambar untuk memperbesar)<br>
-                    2. Lakukan pembayaran & <b>Screenshot bukti bayar</b><br>
-                    3. Klik tombol di bawah untuk kirim orderan + bukti ke WA
+                    <b>Alur Order:</b><br>
+                    1. Scan QRIS di atas & screenshot bukti bayar<br>
+                    2. Klik <b>Kirim Detail Order ke Discord</b><br>
+                    3. Gunakan <b>Contact Admin</b> di WA untuk kirim bukti bayar / tanya admin
                 </div>
 
-                <button onclick="kirimWhatsApp()" class="btn btn-wa">
-                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Kirim Orderan ke WhatsApp
-                </button>
+                <div class="action-buttons">
+                    <button id="btnKirimDC" onclick="kirimOrderKeDiscord()" class="btn btn-send-dc">
+                        <i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Detail Order ke Discord
+                    </button>
+
+                    <a href="https://wa.me/628214074047?text=Halo%20Admin%20Muza%20Designer%2C%20saya%20ingin%20konfirmasi%20order%20%2F%20kirim%20bukti%20pembayaran%20QRIS." target="_blank" rel="noopener noreferrer" class="btn btn-wa-admin">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.15rem;"></i> Contact Admin
+                    </a>
+                </div>
+
+                <div id="statusOrder" class="status-msg"></div>
             </div>
         </div>
     </section>
@@ -750,6 +787,8 @@
     <div id="toast">Link Discord berhasil disalin!</div>
 
     <script>
+        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1578463566778859672/c_6ZGAKqhkOkSghflLuVw7tTd0lctt6vHA_feE99pAV4R-gzTb1DrQn-AviDsV-0CUDL";
+
         // Fungsi memilih layanan dari kartu pricelist
         function selectService(serviceName, cardId) {
             const selectBox = document.getElementById('jenisDesign');
@@ -773,12 +812,14 @@
             });
         }
 
-        // Fungsi kirim orderan otomatis ke WhatsApp
-        function kirimWhatsApp() {
+        // Fungsi kirim format/detail order ke channel Discord via Webhook
+        async function kirimOrderKeDiscord() {
             const jenis = document.getElementById('jenisDesign').value;
             const tema = document.getElementById('temaWorld').value.trim();
             const detail = document.getElementById('detailRequest').value.trim();
             const nama = document.getElementById('namaPemesan').value.trim();
+            const statusEl = document.getElementById('statusOrder');
+            const btnDC = document.getElementById('btnKirimDC');
 
             if (!jenis) {
                 alert("Silakan pilih Jenis Design World atau Paket terlebih dahulu!");
@@ -792,16 +833,56 @@
                 return;
             }
 
-            const pesan = `Halo *Muza Designer*, saya mau order Design World GTPS:%0A%0A` +
-                          `• *Pilihan Design:* ${encodeURIComponent(jenis)}%0A` +
-                          `• *Tema World:* ${encodeURIComponent(tema)}%0A` +
-                          `• *Nama Pemesan/DC:* ${encodeURIComponent(nama || '-')}%0A` +
-                          `• *Detail Request:* ${encodeURIComponent(detail || '-')}%0A%0A` +
-                          `Saya sudah scan QRIS / siap melakukan pembayaran (lampirkan screenshot bukti pembayaran di chat ini). Terima kasih!`;
+            btnDC.disabled = true;
+            btnDC.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim ke Discord...';
+            statusEl.style.color = "#bae6fd";
+            statusEl.textContent = "Sedang mengirim detail order ke channel Discord...";
 
-            const nomorWA = "628214074047";
-            window.open(`https://wa.me/${nomorWA}?text=${pesan}`, '_blank');
+            const formatPesan =
+                `🛒 **ORDER BARU — MUZA DESIGNER**\n` +
+                `• **Pilihan Design:** ${jenis}\n` +
+                `• **Tema World:** ${tema}\n` +
+                `• **Nama Pemesan / DC:** ${nama || "-"}\n` +
+                `• **Detail Request:** ${detail || "-"}`;
+
+            const payload = {
+                username: "Muza Designer",
+                content: formatPesan,
+                embeds: [{
+                    title: "📋 Detail Order Masuk",
+                    color: 3718648,
+                    fields: [
+                        { name: "📦 Pilihan Design", value: jenis, inline: false },
+                        { name: "🎨 Tema World", value: tema, inline: true },
+                        { name: "👤 Pemesan / DC", value: nama || "-", inline: true },
+                        { name: "📝 Detail Request", value: detail || "-", inline: false }
+                    ],
+                    footer: { text: "Muza Designer • Cek bukti QRIS via Contact Admin" },
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            try {
+                const response = await fetch(DISCORD_WEBHOOK_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    statusEl.style.color = "#4ade80";
+                    statusEl.textContent = "✅ Detail order berhasil dikirim ke channel Discord!";
+                } else {
+                    throw new Error("Respon webhook tidak OK");
+                }
+            } catch (err) {
+                statusEl.style.color = "#f87171";
+                statusEl.textContent = "❌ Gagal mengirim ke Discord. Silakan klik Contact Admin WA.";
+            } finally {
+                btnDC.disabled = false;
+                btnDC.innerHTML = '<i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Detail Order ke Discord';
+            }
         }
     </script>
 </body>
-</html>
+                    </html>
