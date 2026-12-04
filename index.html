@@ -260,7 +260,7 @@
         .category-label {
             font-size: 1.25rem;
             font-weight: 700;
-            margin: 30px 0 18px;
+            margin: 34px 0 18px;
             padding-left: 12px;
             border-left: 4px solid var(--primary-blue);
             color: var(--light-blue);
@@ -268,15 +268,15 @@
 
         .grid-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
         }
 
         .card {
             background: var(--bg-card);
             border: 1px solid rgba(56, 189, 248, 0.2);
             border-radius: 18px;
-            padding: 25px;
+            padding: 20px;
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
             position: relative;
@@ -286,62 +286,47 @@
         }
 
         .card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-5px);
             border-color: var(--primary-blue);
-            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.3);
+            box-shadow: 0 12px 28px rgba(2, 132, 199, 0.3);
         }
 
         .card.selected {
             border: 2px solid #38bdf8;
-            background: rgba(14, 58, 104, 0.9);
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
+            background: rgba(14, 58, 104, 0.92);
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
         }
 
         .card-tag {
             position: absolute;
-            top: 16px;
-            right: 16px;
-            background: rgba(56, 189, 248, 0.2);
+            top: 14px;
+            right: 14px;
+            background: rgba(56, 189, 248, 0.18);
             color: var(--primary-blue);
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 700;
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 20px;
         }
 
         .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 8px;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            padding-right: 54px;
         }
 
         .price {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--primary-blue);
             margin-bottom: 14px;
         }
 
-        .card ul {
-            list-style: none;
-            margin-bottom: 20px;
-            color: var(--text-gray);
-            font-size: 0.9rem;
-        }
-
-        .card ul li {
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .card ul li i {
-            color: var(--primary-blue);
-        }
-
         .btn-select {
             width: 100%;
             justify-content: center;
+            padding: 10px 14px;
+            font-size: 0.88rem;
             background: rgba(56, 189, 248, 0.15);
             color: var(--primary-blue);
             border: 1px solid var(--primary-blue);
@@ -354,7 +339,7 @@
         }
 
         .order-container {
-            max-width: 920px;
+            max-width: 900px;
             margin: 0 auto;
             background: var(--bg-card);
             border: 1px solid rgba(56, 189, 248, 0.3);
@@ -402,54 +387,10 @@
             border-color: var(--primary-blue);
         }
 
-        .file-upload-box {
-            border: 1.5px dashed rgba(56, 189, 248, 0.5);
-            border-radius: 12px;
-            padding: 14px;
-            background: rgba(4, 18, 36, 0.65);
-            text-align: center;
-        }
-
-        .file-upload-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(56, 189, 248, 0.16);
-            color: var(--light-blue);
-            border: 1px solid var(--primary-blue);
-            padding: 9px 16px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .file-upload-label:hover {
-            background: rgba(56, 189, 248, 0.28);
-        }
-
-        #buktiTf {
-            display: none;
-        }
-
-        .file-name {
-            margin-top: 8px;
-            font-size: 0.8rem;
-            color: var(--text-gray);
-            word-break: break-all;
-        }
-
-        #previewBuktiWrap {
-            display: none;
-            margin-top: 10px;
-        }
-
-        #previewBukti {
-            max-width: 100%;
-            max-height: 170px;
-            border-radius: 10px;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+        .hint-text {
+            margin-top: 5px;
+            font-size: 0.78rem;
+            color: #94a3b8;
         }
 
         .qris-box {
@@ -497,7 +438,7 @@
             justify-content: center;
             background: linear-gradient(135deg, #5865F2, #38bdf8);
             color: #fff;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
             padding: 14px;
             box-shadow: 0 6px 20px rgba(88, 101, 242, 0.35);
         }
@@ -621,7 +562,7 @@
 
     <section class="hero">
         <div class="hero-text">
-            <span class="badge"><i class="fa-solid fa-crown"></i> OPEN JASA WORLD DESIGN GTPS</span>
+            <span class="badge"><i class="fa-solid fa-crown"></i> OPEN JASA DESIGN WORLD GTPS</span>
             <h1>YOUR IDEA, MY DESIGN.</h1>
             <p>Wujudkan konsep World GTPS impianmu dengan desain detail, rapi, dan sesuai tema permintaanmu. Tersedia pilihan satuan maupun paket hemat!</p>
             
@@ -646,97 +587,122 @@
 
     <section class="section" id="pricelist">
         <div class="section-title">
-            <h2>Daftar Harga Design World GTPS</h2>
-            <p>Klik tombol <b>"Pilih Design Ini"</b> pada salah satu layanan di bawah sebelum mengisi detail tema</p>
+            <h2>Daftar Harga World GTPS</h2>
+            <p>Klik <b>"Pilih"</b> pada salah satu layanan Normal, Island, atau Paket di bawah sebelum mengisi detail order</p>
         </div>
 
-        <div class="category-label"><i class="fa-solid fa-cube"></i> WORLD DESIGN (SATUAN)</div>
+        <!-- TEMA WORLD (NORMAL) -->
+        <div class="category-label"><i class="fa-solid fa-cube"></i> TEMA WORLD (NORMAL)</div>
         <div class="grid-cards">
-            <div class="card" id="card-normal">
-                <div>
-                    <span class="card-tag">SATUAN</span>
-                    <h3>Normal World</h3>
-                    <div class="price">Start 25K IDR</div>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> Khusus Server GTPS</li>
-                        <li><i class="fa-solid fa-check"></i> Bebas Request Tema</li>
-                        <li><i class="fa-solid fa-check"></i> Build Sesuai Ide Kamu</li>
-                    </ul>
-                </div>
-                <button class="btn btn-select" onclick="selectService('Normal World (Start 25K IDR)', 'card-normal')">Pilih Design Ini</button>
+            <div class="card" id="n-start">
+                <div><span class="card-tag">NORMAL</span><h3>START</h3><div class="price">50K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - START (50K)', 'n-start')">Pilih</button>
             </div>
-
-            <div class="card" id="card-island">
-                <div>
-                    <span class="card-tag">SATUAN</span>
-                    <h3>Island World</h3>
-                    <div class="price">Start 50K IDR</div>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> Khusus Server GTPS</li>
-                        <li><i class="fa-solid fa-check"></i> Custom Request & Tema</li>
-                        <li><i class="fa-solid fa-check"></i> Detail Pulau & Estetika Tinggi</li>
-                    </ul>
-                </div>
-                <button class="btn btn-select" onclick="selectService('Island World (Start 50K IDR)', 'card-island')">Pilih Design Ini</button>
+            <div class="card" id="n-shop">
+                <div><span class="card-tag">NORMAL</span><h3>SHOP</h3><div class="price">35K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - SHOP (35K)', 'n-shop')">Pilih</button>
             </div>
-
-            <div class="card" id="card-custom">
-                <div>
-                    <span class="card-tag">CUSTOM</span>
-                    <h3>Custom World</h3>
-                    <div class="price">Harga Sesuai Design</div>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> Bebas Konsep & Ukuran</li>
-                        <li><i class="fa-solid fa-check"></i> Custom Interior & Eksterior</li>
-                        <li><i class="fa-solid fa-check"></i> Harga menyesuaikan kerumitan</li>
-                    </ul>
-                </div>
-                <button class="btn btn-select" onclick="selectService('Custom World (Harga Sesuai Design)', 'card-custom')">Pilih Design Ini</button>
+            <div class="card" id="n-bfg">
+                <div><span class="card-tag">NORMAL</span><h3>BFG</h3><div class="price">35K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - BFG (35K)', 'n-bfg')">Pilih</button>
+            </div>
+            <div class="card" id="n-main">
+                <div><span class="card-tag">NORMAL</span><h3>MAIN WORLD</h3><div class="price">50K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - MAIN WORLD (50K)', 'n-main')">Pilih</button>
+            </div>
+            <div class="card" id="n-trade">
+                <div><span class="card-tag">NORMAL</span><h3>TRADE</h3><div class="price">40K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - TRADE (40K)', 'n-trade')">Pilih</button>
+            </div>
+            <div class="card" id="n-sosial">
+                <div><span class="card-tag">NORMAL</span><h3>SOSIAL</h3><div class="price">40K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - SOSIAL (40K)', 'n-sosial')">Pilih</button>
+            </div>
+            <div class="card" id="n-fishing">
+                <div><span class="card-tag">NORMAL</span><h3>FISHING</h3><div class="price">40K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - FISHING (40K)', 'n-fishing')">Pilih</button>
+            </div>
+            <div class="card" id="n-blast">
+                <div><span class="card-tag">NORMAL</span><h3>DESIGN BLAST</h3><div class="price">40K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - DESIGN BLAST (40K)', 'n-blast')">Pilih</button>
+            </div>
+            <div class="card" id="n-farm">
+                <div><span class="card-tag">NORMAL</span><h3>FARM</h3><div class="price">40K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - FARM (40K)', 'n-farm')">Pilih</button>
+            </div>
+            <div class="card" id="n-copyworld">
+                <div><span class="card-tag">NORMAL</span><h3>COPY WORLD</h3><div class="price">50K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - COPY WORLD (50K)', 'n-copyworld')">Pilih</button>
+            </div>
+            <div class="card" id="n-copywotd">
+                <div><span class="card-tag">NORMAL</span><h3>COPY WOTD RGT</h3><div class="price">50K</div></div>
+                <button class="btn btn-select" onclick="selectService('Normal - COPY WOTD RGT (50K)', 'n-copywotd')">Pilih</button>
             </div>
         </div>
 
-        <div class="category-label"><i class="fa-solid fa-box-open"></i> WORLD NORMAL PACKAGE (PAKET HEMAT)</div>
+        <!-- TEMA WORLD (ISLAND) -->
+        <div class="category-label"><i class="fa-solid fa-water"></i> TEMA WORLD (ISLAND)</div>
         <div class="grid-cards">
-            <div class="card" id="card-pkg3">
-                <div>
-                    <span class="card-tag">PAKET 3 WORLD</span>
-                    <h3>Paket 3 Normal World</h3>
-                    <div class="price">125K IDR</div>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> Dapatkan 3 Normal World</li>
-                        <li><i class="fa-solid fa-check"></i> Request Nama World & Tema</li>
-                        <li><i class="fa-solid fa-check"></i> Request Interior & Custom Design</li>
-                    </ul>
-                </div>
-                <button class="btn btn-select" onclick="selectService('Paket 3 Normal World (125K IDR)', 'card-pkg3')">Pilih Paket Ini</button>
+            <div class="card" id="i-start">
+                <div><span class="card-tag">ISLAND</span><h3>START</h3><div class="price">70K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - START (70K)', 'i-start')">Pilih</button>
             </div>
-
-            <div class="card" id="card-pkg5">
-                <div>
-                    <span class="card-tag">POPULER</span>
-                    <h3>Paket 5 Normal World</h3>
-                    <div class="price">175K IDR</div>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> Dapatkan 5 Normal World</li>
-                        <li><i class="fa-solid fa-check"></i> Request Nama World & Tema</li>
-                        <li><i class="fa-solid fa-check"></i> Request Interior & Custom Design</li>
-                    </ul>
-                </div>
-                <button class="btn btn-select" onclick="selectService('Paket 5 Normal World (175K IDR)', 'card-pkg5')">Pilih Paket Ini</button>
+            <div class="card" id="i-shop">
+                <div><span class="card-tag">ISLAND</span><h3>SHOP</h3><div class="price">50K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - SHOP (50K)', 'i-shop')">Pilih</button>
             </div>
+            <div class="card" id="i-bfg">
+                <div><span class="card-tag">ISLAND</span><h3>BFG</h3><div class="price">50K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - BFG (50K)', 'i-bfg')">Pilih</button>
+            </div>
+            <div class="card" id="i-main">
+                <div><span class="card-tag">ISLAND</span><h3>MAIN WORLD</h3><div class="price">70K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - MAIN WORLD (70K)', 'i-main')">Pilih</button>
+            </div>
+            <div class="card" id="i-trade">
+                <div><span class="card-tag">ISLAND</span><h3>TRADE</h3><div class="price">60K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - TRADE (60K)', 'i-trade')">Pilih</button>
+            </div>
+            <div class="card" id="i-sosial">
+                <div><span class="card-tag">ISLAND</span><h3>SOSIAL</h3><div class="price">60K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - SOSIAL (60K)', 'i-sosial')">Pilih</button>
+            </div>
+            <div class="card" id="i-fishing">
+                <div><span class="card-tag">ISLAND</span><h3>FISHING</h3><div class="price">60K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - FISHING (60K)', 'i-fishing')">Pilih</button>
+            </div>
+            <div class="card" id="i-blast">
+                <div><span class="card-tag">ISLAND</span><h3>DESIGN BLAST</h3><div class="price">60K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - DESIGN BLAST (60K)', 'i-blast')">Pilih</button>
+            </div>
+            <div class="card" id="i-farm">
+                <div><span class="card-tag">ISLAND</span><h3>FARM</h3><div class="price">60K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - FARM (60K)', 'i-farm')">Pilih</button>
+            </div>
+            <div class="card" id="i-copyworld">
+                <div><span class="card-tag">ISLAND</span><h3>COPY WORLD</h3><div class="price">70K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - COPY WORLD (70K)', 'i-copyworld')">Pilih</button>
+            </div>
+            <div class="card" id="i-copywotd">
+                <div><span class="card-tag">ISLAND</span><h3>COPY WOTD RGT</h3><div class="price">70K</div></div>
+                <button class="btn btn-select" onclick="selectService('Island - COPY WOTD RGT (70K)', 'i-copywotd')">Pilih</button>
+            </div>
+        </div>
 
-            <div class="card" id="card-pkg10">
-                <div>
-                    <span class="card-tag">BEST VALUE</span>
-                    <h3>Paket 10 Normal World</h3>
-                    <div class="price">280K IDR</div>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> Dapatkan 10 Normal World</li>
-                        <li><i class="fa-solid fa-check"></i> Request Nama World & Tema</li>
-                        <li><i class="fa-solid fa-check"></i> Request Interior & Custom Design</li>
-                    </ul>
-                </div>
-                <button class="btn btn-select" onclick="selectService('Paket 10 Normal World (280K IDR)', 'card-pkg10')">Pilih Paket Ini</button>
+        <!-- WORLD NORMAL PACKAGE (PAKET) -->
+        <div class="category-label"><i class="fa-solid fa-box-open"></i> WORLD NORMAL PACKAGE (PAKET)</div>
+        <div class="grid-cards">
+            <div class="card" id="p-3">
+                <div><span class="card-tag">PAKET</span><h3>3 WORLD</h3><div class="price">125K</div></div>
+                <button class="btn btn-select" onclick="selectService('Paket Normal - 3 WORLD (125K)', 'p-3')">Pilih</button>
+            </div>
+            <div class="card" id="p-5">
+                <div><span class="card-tag">PAKET</span><h3>5 WORLD</h3><div class="price">175K</div></div>
+                <button class="btn btn-select" onclick="selectService('Paket Normal - 5 WORLD (175K)', 'p-5')">Pilih</button>
+            </div>
+            <div class="card" id="p-10">
+                <div><span class="card-tag">PAKET</span><h3>10 WORLD</h3><div class="price">280K</div></div>
+                <button class="btn btn-select" onclick="selectService('Paket Normal - 10 WORLD (280K)', 'p-10')">Pilih</button>
             </div>
         </div>
     </section>
@@ -744,21 +710,46 @@
     <section class="section" id="order-section">
         <div class="section-title">
             <h2>Form Pemesanan & Pembayaran QRIS</h2>
-            <p>Lengkapi detail world, upload bukti transfer/screenshot, lalu kirim langsung ke channel Discord</p>
+            <p>Lengkapi detail world dan tema yang kamu inginkan, lalu kirim detail order ke channel Discord</p>
         </div>
 
         <div class="order-container">
             <div>
                 <div class="form-group">
-                    <label>1. Pilih Jenis Design World / Paket *</label>
+                    <label>1. Pilih Jenis World / Paket *</label>
                     <select id="jenisDesign" class="form-control">
-                        <option value="">-- Pilih Design World --</option>
-                        <option value="Normal World (Start 25K IDR)">Satuan: Normal World (Start 25K IDR)</option>
-                        <option value="Island World (Start 50K IDR)">Satuan: Island World (Start 50K IDR)</option>
-                        <option value="Custom World (Harga Sesuai Design)">Satuan: Custom World (Harga Sesuai Design)</option>
-                        <option value="Paket 3 Normal World (125K IDR)">Paket: 3 Normal World (125K IDR)</option>
-                        <option value="Paket 5 Normal World (175K IDR)">Paket: 5 Normal World (175K IDR)</option>
-                        <option value="Paket 10 Normal World (280K IDR)">Paket: 10 Normal World (280K IDR)</option>
+                        <option value="">-- Pilih Jenis World / Paket --</option>
+                        <optgroup label="TEMA WORLD (NORMAL)">
+                            <option value="Normal - START (50K)">Normal - START (50K)</option>
+                            <option value="Normal - SHOP (35K)">Normal - SHOP (35K)</option>
+                            <option value="Normal - BFG (35K)">Normal - BFG (35K)</option>
+                            <option value="Normal - MAIN WORLD (50K)">Normal - MAIN WORLD (50K)</option>
+                            <option value="Normal - TRADE (40K)">Normal - TRADE (40K)</option>
+                            <option value="Normal - SOSIAL (40K)">Normal - SOSIAL (40K)</option>
+                            <option value="Normal - FISHING (40K)">Normal - FISHING (40K)</option>
+                            <option value="Normal - DESIGN BLAST (40K)">Normal - DESIGN BLAST (40K)</option>
+                            <option value="Normal - FARM (40K)">Normal - FARM (40K)</option>
+                            <option value="Normal - COPY WORLD (50K)">Normal - COPY WORLD (50K)</option>
+                            <option value="Normal - COPY WOTD RGT (50K)">Normal - COPY WOTD RGT (50K)</option>
+                        </optgroup>
+                        <optgroup label="TEMA WORLD (ISLAND)">
+                            <option value="Island - START (70K)">Island - START (70K)</option>
+                            <option value="Island - SHOP (50K)">Island - SHOP (50K)</option>
+                            <option value="Island - BFG (50K)">Island - BFG (50K)</option>
+                            <option value="Island - MAIN WORLD (70K)">Island - MAIN WORLD (70K)</option>
+                            <option value="Island - TRADE (60K)">Island - TRADE (60K)</option>
+                            <option value="Island - SOSIAL (60K)">Island - SOSIAL (60K)</option>
+                            <option value="Island - FISHING (60K)">Island - FISHING (60K)</option>
+                            <option value="Island - DESIGN BLAST (60K)">Island - DESIGN BLAST (60K)</option>
+                            <option value="Island - FARM (60K)">Island - FARM (60K)</option>
+                            <option value="Island - COPY WORLD (70K)">Island - COPY WORLD (70K)</option>
+                            <option value="Island - COPY WOTD RGT (70K)">Island - COPY WOTD RGT (70K)</option>
+                        </optgroup>
+                        <optgroup label="WORLD NORMAL PACKAGE (PAKET)">
+                            <option value="Paket Normal - 3 WORLD (125K)">Paket Normal - 3 WORLD (125K)</option>
+                            <option value="Paket Normal - 5 WORLD (175K)">Paket Normal - 5 WORLD (175K)</option>
+                            <option value="Paket Normal - 10 WORLD (280K)">Paket Normal - 10 WORLD (280K)</option>
+                        </optgroup>
                     </select>
                 </div>
 
@@ -769,30 +760,17 @@
 
                 <div class="form-group">
                     <label>3. Nama World / Nama GTPS & Detail Request</label>
-                    <textarea id="detailRequest" rows="2" class="form-control" placeholder="Tulis nama world, request interior, atau referensi konsep..."></textarea>
+                    <textarea id="detailRequest" rows="3" class="form-control" placeholder="Tulis nama world, request interior, atau referensi konsep..."></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label>4. Username Discord / Nama Pemesan</label>
-                    <input type="text" id="namaPemesan" class="form-control" placeholder="Contoh: @username / Nama kamu">
-                </div>
-
-                <div class="form-group">
-                    <label>5. Upload Bukti TF / Screenshot Bukti Bayar *</label>
-                    <div class="file-upload-box">
-                        <label for="buktiTf" class="file-upload-label">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> Pilih Gambar Bukti TF
-                        </label>
-                        <input type="file" id="buktiTf" accept="image/*" onchange="handleBuktiChange(event)">
-                        <div id="namaFileBukti" class="file-name">Belum ada gambar dipilih (PNG, JPG, WEBP • Maks. 8MB)</div>
-                        <div id="previewBuktiWrap">
-                            <img id="previewBukti" src="" alt="Preview Bukti Transfer">
-                        </div>
-                    </div>
+                    <label>4. Username / User ID Discord *</label>
+                    <input type="text" id="namaPemesan" class="form-control" placeholder="Contoh: @username atau ID angka DC (misal: 123456789012345678)">
+                    <div class="hint-text">Isi ID angka DC agar ter-tag otomatis di Discord, atau isi @username untuk ditandai.</div>
                 </div>
 
                 <div class="note-box">
-                    <i class="fa-solid fa-triangle-exclamation" style="color: #fbbf24;"></i> <b>Catatan:</b> Harga akhir dapat menyesuaikan tingkat kerumitan, ukuran, dan detail request world kamu.
+                    <i class="fa-solid fa-triangle-exclamation" style="color: #fbbf24;"></i> <b>Catatan:</b> Harga dapat menyesuaikan tingkat kerumitan, ukuran, dan detail request world.
                 </div>
             </div>
 
@@ -804,17 +782,17 @@
                 
                 <div class="qris-steps">
                     <b>Alur Order:</b><br>
-                    1. Scan QRIS di atas & screenshot bukti TF<br>
-                    2. Upload bukti TF di form lalu klik tombol kirim ke Discord<br>
-                    3. Gunakan <b>Contact Admin</b> jika butuh bantuan langsung
+                    1. Scan QRIS di atas & screenshot bukti bayar<br>
+                    2. Klik <b>Kirim Detail Order ke Discord</b><br>
+                    3. Gunakan <b>Contact Admin</b> di WA untuk konfirmasi / kirim bukti bayar
                 </div>
 
                 <div class="action-buttons">
                     <button id="btnKirimDC" onclick="kirimOrderKeDiscord()" class="btn btn-send-dc">
-                        <i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Order & Bukti TF ke Discord
+                        <i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Detail Order ke Discord
                     </button>
 
-                    <a href="https://wa.me/628214074047?text=Halo%20Admin%20Muza%20Designer%2C%20saya%20ingin%20menghubungi%20admin%20terkait%20order%20Design%20World%20GTPS." target="_blank" rel="noopener noreferrer" class="btn btn-wa-admin">
+                    <a href="https://wa.me/628214074047?text=Halo%20Admin%20Muza%20Designer%2C%20saya%20ingin%20konfirmasi%20order%20%2F%20kirim%20bukti%20pembayaran%20QRIS." target="_blank" rel="noopener noreferrer" class="btn btn-wa-admin">
                         <i class="fa-brands fa-whatsapp" style="font-size: 1.15rem;"></i> Contact Admin
                     </a>
                 </div>
@@ -834,8 +812,7 @@
     <div id="toast">Link Discord berhasil disalin!</div>
 
     <script>
-        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1578466104668324002/ips9W3dkjNAmlmNw0E72_o4YtG7-YYSITsWc0qdI8qhsVnFu-5EkNNngCrw8AuaUaxXp";
-        const MAX_FILE_SIZE = 8 * 1024 * 1024;
+        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1578463566778859672/c_6ZGAKqhkOkSghflLuVw7tTd0lctt6vHA_feE99pAV4R-gzTb1DrQn-AviDsV-0CUDL";
 
         function selectService(serviceName, cardId) {
             const selectBox = document.getElementById('jenisDesign');
@@ -856,48 +833,27 @@
             });
         }
 
-        function handleBuktiChange(event) {
-            const file = event.target.files[0];
-            const labelEl = document.getElementById('namaFileBukti');
-            const previewWrap = document.getElementById('previewBuktiWrap');
-            const previewImg = document.getElementById('previewBukti');
-
-            if (!file) {
-                labelEl.textContent = "Belum ada gambar dipilih (PNG, JPG, WEBP • Maks. 8MB)";
-                previewWrap.style.display = "none";
-                previewImg.src = "";
-                return;
+        function formatDiscordTag(inputVal) {
+            const clean = inputVal.trim();
+            if (!clean) return "-";
+            // Jika input berupa Discord User ID (17-20 digit angka), jadikan mention resmi <@ID>
+            if (/^\d{17,20}$/.test(clean)) {
+                return `<@${clean}>`;
             }
-
-            if (file.size > MAX_FILE_SIZE) {
-                alert("Ukuran gambar bukti TF maksimal 8MB!");
-                event.target.value = "";
-                labelEl.textContent = "Belum ada gambar dipilih (PNG, JPG, WEBP • Maks. 8MB)";
-                previewWrap.style.display = "none";
-                return;
-            }
-
-            labelEl.textContent = `File terpilih: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                previewImg.src = e.target.result;
-                previewWrap.style.display = "block";
-            };
-            reader.readAsDataURL(file);
+            // Jika sudah diawali @, pertahankan; jika belum, tambahkan @ agar terlihat sebagai tag
+            return clean.startsWith("@") ? clean : `@${clean}`;
         }
 
         async function kirimOrderKeDiscord() {
             const jenis = document.getElementById('jenisDesign').value;
             const tema = document.getElementById('temaWorld').value.trim();
             const detail = document.getElementById('detailRequest').value.trim();
-            const nama = document.getElementById('namaPemesan').value.trim();
-            const buktiInput = document.getElementById('buktiTf');
-            const fileBukti = buktiInput.files[0];
+            const dcRaw = document.getElementById('namaPemesan').value.trim();
             const statusEl = document.getElementById('statusOrder');
             const btnDC = document.getElementById('btnKirimDC');
 
             if (!jenis) {
-                alert("Silakan pilih Jenis Design World atau Paket terlebih dahulu!");
+                alert("Silakan pilih Jenis World atau Paket terlebih dahulu!");
                 document.getElementById('jenisDesign').focus();
                 return;
             }
@@ -908,68 +864,67 @@
                 return;
             }
 
-            if (!fileBukti) {
-                alert("Silakan upload gambar bukti transfer / screenshot bukti bayar terlebih dahulu!");
+            if (!dcRaw) {
+                alert("Silakan isi Username atau User ID Discord kamu!");
+                document.getElementById('namaPemesan').focus();
                 return;
             }
 
+            const dcTag = formatDiscordTag(dcRaw);
+
             btnDC.disabled = true;
-            btnDC.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim Order & Bukti TF...';
+            btnDC.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim ke Discord...';
             statusEl.style.color = "#bae6fd";
-            statusEl.textContent = "Sedang mengirim detail order dan bukti transfer ke Discord...";
+            statusEl.textContent = "Sedang mengirim detail order ke channel Discord...";
 
             const formatPesan =
-                `💳 **ORDER & BUKTI TF — MUZA DESIGNER**\n` +
-                `• **Pilihan Design:** ${jenis}\n` +
+                `🛒 **ORDER BARU — MUZA DESIGNER**\n` +
+                `• **Buyer DC:** ${dcTag}\n` +
+                `• **Pilihan World / Paket:** ${jenis}\n` +
                 `• **Tema World:** ${tema}\n` +
-                `• **Nama Pemesan / DC:** ${nama || "-"}\n` +
                 `• **Detail Request:** ${detail || "-"}`;
 
-            const embedData = {
+            const payload = {
                 username: "Muza Designer",
                 content: formatPesan,
+                allowed_mentions: {
+                    parse: ["users"]
+                },
                 embeds: [{
-                    title: "🧾 Detail Order & Bukti Pembayaran",
+                    title: "📋 Detail Order Masuk",
                     color: 3718648,
                     fields: [
-                        { name: "📦 Pilihan Design", value: jenis, inline: false },
+                        { name: "👤 Buyer Discord", value: dcTag, inline: true },
                         { name: "🎨 Tema World", value: tema, inline: true },
-                        { name: "👤 Pemesan / DC", value: nama || "-", inline: true },
-                        { name: "📝 Detail Request", value: detail || "-", inline: false },
-                        { name: "📎 Bukti TF", value: fileBukti.name, inline: false }
+                        { name: "📦 Pilihan World / Paket", value: jenis, inline: false },
+                        { name: "📝 Detail Request", value: detail || "-", inline: false }
                     ],
-                    image: {
-                        url: `attachment://${fileBukti.name}`
-                    },
-                    footer: { text: "Muza Designer • Bukti transfer terlampir" },
+                    footer: { text: "Muza Designer • Konfirmasi QRIS via Contact Admin" },
                     timestamp: new Date().toISOString()
                 }]
             };
 
-            const formData = new FormData();
-            formData.append("payload_json", JSON.stringify(embedData));
-            formData.append("files[0]", fileBukti, fileBukti.name);
-
             try {
                 const response = await fetch(DISCORD_WEBHOOK_URL, {
                     method: "POST",
-                    body: formData
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
                 });
 
                 if (response.ok) {
                     statusEl.style.color = "#4ade80";
-                    statusEl.textContent = "✅ Detail order & bukti TF berhasil dikirim ke channel Discord!";
+                    statusEl.textContent = "✅ Detail order berhasil dikirim ke channel Discord!";
                 } else {
                     throw new Error("Respon webhook tidak OK");
                 }
             } catch (err) {
                 statusEl.style.color = "#f87171";
-                statusEl.textContent = "❌ Gagal mengirim bukti TF ke Discord. Coba cek ukuran/format gambar atau klik Contact Admin.";
+                statusEl.textContent = "❌ Gagal mengirim ke Discord. Silakan klik Contact Admin WA.";
             } finally {
                 btnDC.disabled = false;
-                btnDC.innerHTML = '<i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Order & Bukti TF ke Discord';
+                btnDC.innerHTML = '<i class="fa-brands fa-discord" style="font-size: 1.15rem;"></i> Kirim Detail Order ke Discord';
             }
         }
     </script>
 </body>
-    </html>
+                    </html>
